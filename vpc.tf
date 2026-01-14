@@ -1,40 +1,15 @@
-resource "aws_vpc" "main" {
-  cidr_block = var.vpc_cidr
+locals {
+  vpc_id = "vpc-861518e1"
 
-  tags = {
-    Name = "main-vpc"
-  }
-}
-
-resource "aws_subnet" "private_a" {
-  vpc_id            = aws_vpc.main.id
-  cidr_block        = "10.0.1.0/24"
-  availability_zone = "ap-southeast-1a"
-
-  tags = {
-    Name = "private-subnet-a"
-  }
-}
-
-resource "aws_subnet" "private_b" {
-  vpc_id            = aws_vpc.main.id
-  cidr_block        = "10.0.2.0/24"
-  availability_zone = "ap-southeast-1b"
-
-  tags = {
-    Name = "private-subnet-b"
-  }
-}
-
-resource "aws_db_subnet_group" "rds" {
-  name = "rds-subnet-group"
-
-  subnet_ids = [
-    aws_subnet.private_a.id,
-    aws_subnet.private_b.id
+  rds_subnet_ids = [
+    "subnet-e0d234a8",
+    "subnet-a46c9ac2",
+    "subnet-0149e458",
   ]
 
-  tags = {
-    Name = "rds-subnet-group"
-  }
+  rds_security_group_id = "sg-147fc36b"
+}
+
+data "aws_vpc" "selected" {
+  id = local.vpc_id
 }

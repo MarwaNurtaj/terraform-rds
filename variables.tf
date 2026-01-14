@@ -1,23 +1,17 @@
-variable "aws_region" {
-  default = "ap-southeast-1"
-}
-
-variable "db_name" {
-  default = "app_db"
+variable "db_password" {
+  description = "Master DB password"
+  type        = string
+  sensitive   = true
 }
 
 variable "db_username" {
-  sensitive = true
+  description = "Master DB username"
+  type        = string
+  default     = "appuser"
 }
 
-variable "db_password" {
-  sensitive = true
-}
-
-variable "db_instance_class" {
-  default = "db.t3.micro"
-}
-
-variable "vpc_cidr" {
-  default = "10.0.0.0/16"
+variable "db_name" {
+  description = "Initial database name"
+  type        = string
+  default     = "appdb"
 }
